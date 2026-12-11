@@ -100,6 +100,7 @@ public partial class App : Application
             sp.GetRequiredService<IHttpClientFactory>().CreateClient(), sp.GetRequiredService<IGeminiClient>()));
         services.AddSingleton<IFixitClient>(sp => new IFixitClient(sp.GetRequiredService<IHttpClientFactory>().CreateClient()));
         services.AddSingleton<BillService>();
+        services.AddSingleton<PersonalFinanceService>();
         services.AddSingleton<ReconciliationService>();
         services.AddSingleton<ReportingService>();
         services.AddSingleton<BudgetService>();
