@@ -54,7 +54,7 @@
                         <ListView x:Name="UpcomingList" MaxHeight="300" SelectionMode="None">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Padding="4" ColumnSpacing="8">
+                                    <Grid Margin="4" ColumnSpacing="8">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Detail}" Style="{StaticResource MutedTextStyle}"/></StackPanel>
                                         <TextBlock Grid.Column="1" Text="{Binding AmountText}" VerticalAlignment="Center"/>
@@ -71,7 +71,7 @@
                         <ListView x:Name="ActivityList" MaxHeight="300" SelectionMode="None">
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Padding="4">
+                                    <Grid Margin="4">
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <StackPanel><TextBlock Text="{Binding Name}" FontWeight="SemiBold"/><TextBlock Text="{Binding Detail}" Style="{StaticResource MutedTextStyle}"/></StackPanel>
                                         <TextBlock Grid.Column="1" Text="{Binding AmountText}" VerticalAlignment="Center"/>
