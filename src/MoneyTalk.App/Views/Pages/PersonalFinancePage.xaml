@@ -9,7 +9,7 @@
                     <TextBlock Text="Personal finances" Style="{StaticResource PageTitleStyle}" />
                     <TextBlock Text="A private workspace for your household money. Separate from company books." Style="{StaticResource MutedTextStyle}" />
                 </StackPanel>
-                <Button x:Name="ImportButton" Content="Import bank CSV" HorizontalAlignment="Right" VerticalAlignment="Center" Click="ImportCsv_Click" />
+                <Button Grid.Column="1" x:Name="ImportButton" Content="Import bank CSV" HorizontalAlignment="Right" VerticalAlignment="Center" Click="ImportCsv_Click" />
             </Grid>
             <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" />
             <Grid ColumnSpacing="12">
@@ -40,7 +40,7 @@
                         <TextBox x:Name="EntryAmount" Grid.Column="2" Header="Amount" PlaceholderText="0.00"/>
                         <TextBox x:Name="EntryCategory" Grid.Column="3" Header="Category" PlaceholderText="Housing"/>
                         <Button Grid.Column="4" Grid.Row="1" Content="Add entry" Style="{StaticResource AccentButtonStyle}" VerticalAlignment="Bottom" Click="AddEntry_Click"/>
-                        <CalendarDatePicker x:Name="EntryDate" Grid.Row="1" Header="Date / due date" Date="{x:Bind Today, Mode=OneTime}" HorizontalAlignment="Left" MinWidth="180"/>
+                        <CalendarDatePicker x:Name="EntryDate" Grid.Row="1" Header="Date / due date" HorizontalAlignment="Left" MinWidth="180"/>
                         <CheckBox x:Name="RecurringCheck" Grid.Row="1" Grid.Column="1" Content="Recurring monthly" VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Text="Bills and planned income appear in your upcoming cash-flow view." Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap" VerticalAlignment="Center"/>
                     </Grid>
@@ -82,7 +82,7 @@
                     </StackPanel>
                 </Border>
             </Grid>
-            <TextBlock Text="Your personal finance entries are stored locally on this PC, separately from your company ledger. Bank imports are read-only: importing a CSV never connects to your bank or moves money." Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap"/>
+            <TextBlock Text="Your personal finance entries are stored locally on this PC, separately from your company ledger. Bank imports are read-only: importing a CSV never connects to your bank or moves money. For a single Amount column, use positive values for income and negative values for spending; Debit and Credit columns are also supported." Style="{StaticResource MutedTextStyle}" TextWrapping="Wrap"/>
         </StackPanel>
     </ScrollViewer>
 </Page>
