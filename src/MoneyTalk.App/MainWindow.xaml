@@ -19,6 +19,7 @@
 
         <NavigationView.MenuItems>
             <NavigationViewItem Content="Dashboard" Tag="Dashboard" Icon="Home" />
+            <NavigationViewItem Content="Personal Finances" Tag="PersonalFinance" Icon="Money" />
 
             <NavigationViewItem Content="Chart of Accounts" Tag="ChartOfAccounts" Icon="AllApps" />
             <NavigationViewItem Content="General Ledger" Tag="Journal" Icon="List" />
