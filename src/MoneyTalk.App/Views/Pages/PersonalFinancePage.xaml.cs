@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml;
+using Microsoft.Extensions.DependencyInjection;\nusing Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using MoneyTalk.App.Services;
