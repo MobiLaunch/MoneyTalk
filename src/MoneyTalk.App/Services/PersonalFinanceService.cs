@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using System.Security.Cryptography;
 
 namespace MoneyTalk.App.Services;
 
@@ -38,8 +39,9 @@ public sealed class PersonalFinanceService
     public async Task<List<PersonalFinanceEntry>> GetEntriesAsync()
     {
         if (!File.Exists(_filePath)) return new();
-        await using var stream = File.OpenRead(_filePath);
-        var snapshot = await JsonSerializer.DeserializeAsync<PersonalFinanceSnapshot>(stream, JsonOptions);
+        var encrypted = await File.ReadAllBytesAsync(_filePath);
+        var json = ProtectedData.Unprotect(encrypted, optionalEntropy: null, DataProtectionScope.CurrentUser);
+        var snapshot = JsonSerializer.Deserialize<PersonalFinanceSnapshot>(json, JsonOptions);
         return snapshot?.Entries ?? new();
     }
 
@@ -126,8 +128,9 @@ public sealed class PersonalFinanceService
     {
         Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
         var temp = _filePath + ".tmp";
-        await using (var stream = File.Create(temp))
-            await JsonSerializer.SerializeAsync(stream, new PersonalFinanceSnapshot { Entries = entries }, JsonOptions);
+        var json = JsonSerializer.SerializeToUtf8Bytes(new PersonalFinanceSnapshot { Entries = entries }, JsonOptions);
+        var encrypted = ProtectedData.Protect(json, optionalEntropy: null, DataProtectionScope.CurrentUser);
+        await File.WriteAllBytesAsync(temp, encrypted);
         File.Move(temp, _filePath, true);
     }
 
