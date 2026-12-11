@@ -11,6 +11,7 @@ public class NavigationService : INavigationService
     private static readonly Dictionary<string, Type> PageRegistry = new()
     {
         [PageKeys.Dashboard] = typeof(DashboardPage),
+        [PageKeys.PersonalFinance] = typeof(PersonalFinancePage),
         [PageKeys.ChartOfAccounts] = typeof(ChartOfAccountsPage),
         [PageKeys.Journal] = typeof(JournalPage),
         [PageKeys.Customers] = typeof(CustomersPage),
@@ -69,6 +70,7 @@ public class NavigationService : INavigationService
 public static class PageKeys
 {
     public const string Dashboard = "Dashboard";
+    public const string PersonalFinance = "PersonalFinance";
     public const string ChartOfAccounts = "ChartOfAccounts";
     public const string Journal = "Journal";
     public const string Customers = "Customers";
