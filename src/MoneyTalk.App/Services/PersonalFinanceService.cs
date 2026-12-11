@@ -60,6 +60,17 @@ public sealed class PersonalFinanceService
         var entry = entries.FirstOrDefault(x => x.Id == id);
         if (entry == null) return;
         entry.Status = status;
+        if (entry.IsRecurring && (status == PersonalEntryStatus.Paid || status == PersonalEntryStatus.Received))
+        {
+            var nextDate = entry.Date.AddMonths(1);
+            while (nextDate.Date <= DateTime.Today) nextDate = nextDate.AddMonths(1);
+            entries.Add(new PersonalFinanceEntry
+            {
+                Type = entry.Type, Name = entry.Name, Category = entry.Category, Amount = entry.Amount,
+                Date = nextDate, DueDate = entry.DueDate?.AddMonths(1), Status = PersonalEntryStatus.Planned,
+                Notes = entry.Notes, IsRecurring = true, Recurrence = entry.Recurrence
+            });
+        }
         await SaveAllAsync(entries);
     }
 
